@@ -25,14 +25,29 @@
       <p class="benefit">Pare de adivinhar pra onde seu dinheiro vai. Em 30 dias, organize suas contas, decida o que pagar primeiro e dê um destino ao que sobrar. Uma tarefa por dia, com uma planilha que faz as contas pra você.</p>
     </header>
 
-    <section class="decision" aria-label="Oferta adicional do Plano Salomão">
+    <section class="decision" id="oferta" aria-label="Oferta adicional do Plano Salomão">
       <div class="cost">
         <div class="price-context"><del>De R$ 94,99</del><span class="discount">63% DE DESCONTO</span></div>
         <p class="price"><span>por</span> <strong>R$ 34,99</strong></p>
       </div>
-      <a class="accept" href="https://pay.cakto.com.br/bc84fyn_1401757">Sim, quero o Plano Salomão</a>
-      <button type="button" class="decline" data-choice="decline">Não, obrigado. Quero continuar sem o Plano.</button>
-      <noscript>Ative o JavaScript para ver a opção de continuar sem o Plano.</noscript>
+      <div>
+        <cakto-upsell-buttons>
+          <cakto-upsell-accept
+            bg-color="#0f7865"
+            text-color="#ffffff"
+            upsell-accept-url="members_area"
+            offer-id="bc84fyn"
+            app-base-url="https://app.cakto.com.br"
+            offer-type="upsell"
+            upsell-reject-url="members_area"
+          >Sim, quero aproveitar a oferta</cakto-upsell-accept>
+          <cakto-upsell-reject upsell-reject-url="members_area">
+            Não, eu não quero aproveitar a oferta
+          </cakto-upsell-reject>
+        </cakto-upsell-buttons>
+        <script type="text/javascript" src="https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js"></script>
+      </div>
+      <noscript>Ative o JavaScript para aceitar ou recusar a oferta pela Cakto.</noscript>
     </section>
 
     <section class="materials" aria-labelledby="materials-heading">
@@ -63,7 +78,7 @@
     </section>
     <section class="closing" aria-label="Adicionar o Plano Salomão">
       <p>Os 80 segredos mostram o que fazer. O Plano Salomão é o passo a passo de 30 dias para aplicar.</p>
-      <a class="accept" href="https://pay.cakto.com.br/bc84fyn_1401757">Sim, quero o Plano Salomão</a>
+      <a class="accept" href="#oferta">Voltar à oferta do Plano Salomão</a>
     </section>
   </main>
 
@@ -93,10 +108,5 @@
     </div>
   </dialog>
 
-  <dialog id="choice-result" aria-labelledby="result-title" aria-describedby="result-detail">
-    <h2 id="result-title">Continuar sem o Plano</h2>
-    <p id="result-detail">Aqui termina a simulação. No fluxo final, esta escolha levará ao acesso ao material da compra original. O endereço de acesso ainda será configurado.</p>
-    <form method="dialog"><button class="accept">Voltar à prévia</button></form>
-  </dialog>
 </body>
 </html>

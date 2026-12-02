@@ -1,6 +1,3 @@
-const dialog = document.querySelector("#choice-result");
-document.querySelector('[data-choice="decline"]').addEventListener("click", () => dialog.showModal());
-
 const viewer = document.querySelector("#sample-viewer");
 const viewerScroll = viewer.querySelector(".viewer-scroll");
 const zoomButton = viewer.querySelector("#sample-zoom");
