@@ -1,24 +1,5 @@
-// Ambos os caminhos são locais. A prévia nunca inicia uma transação.
-const results = {
-  accept: {
-    title: "Aceite simulado",
-    detail: "Esta demonstração não gera cobrança. Na oferta ativa, o Plano custa R$ 34,99 e o acesso depende da aprovação do pagamento adicional."
-  },
-  decline: {
-    title: "Continuar sem o Plano",
-    detail: "Aqui termina a simulação. No fluxo final, esta escolha levará ao acesso ao material da compra original. O endereço de acesso ainda será configurado."
-  }
-};
-
 const dialog = document.querySelector("#choice-result");
-for (const button of document.querySelectorAll("[data-choice]")) {
-  button.addEventListener("click", () => {
-    const result = results[button.dataset.choice];
-    dialog.querySelector("#result-title").textContent = result.title;
-    dialog.querySelector("#result-detail").textContent = result.detail;
-    dialog.showModal();
-  });
-}
+document.querySelector('[data-choice="decline"]').addEventListener("click", () => dialog.showModal());
 
 const viewer = document.querySelector("#sample-viewer");
 const viewerScroll = viewer.querySelector(".viewer-scroll");
