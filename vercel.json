@@ -1,5 +1,8 @@
 {
   "git": { "deploymentEnabled": false },
   "outputDirectory": "public",
-  "redirects": [{ "source": "/upsell/plano-salomao/:path*", "destination": "/", "permanent": false }]
+  "redirects": [
+    { "source": "/upsell/plano-salomao/", "destination": "/", "permanent": false },
+    { "source": "/upsell/plano-salomao/:path*", "destination": "/", "permanent": false }
+  ]
 }
