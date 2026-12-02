@@ -23,6 +23,9 @@ main, footer { width: min(62rem, calc(100% - 2rem)); margin-inline: auto; }
 main { display: grid; grid-template-areas: "intro" "decision" "materials"; gap: 1.15rem; padding: 1.2rem 0 .65rem; max-width: 37rem; }
 .intro { grid-area: intro; }
 .access-note {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
   margin-bottom: .75rem;
   padding: .55rem .85rem;
   border: 1px solid #d9dddb;
@@ -32,6 +35,18 @@ main { display: grid; grid-template-areas: "intro" "decision" "materials"; gap: 
   font-size: .875rem;
   line-height: 1.4;
   text-wrap: balance;
+}
+.access-envelope {
+  flex: none;
+  padding: 4px;
+  color: var(--green);
+  background: #fff;
+  border: 1px solid #d9dddb;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px #172c2117;
+}
+@media (max-width: 23rem) {
+  .access-note { padding-inline: .375rem; gap: .375rem; }
 }
 .offer-strip {
   width: fit-content; padding: .27rem .7rem; border-radius: 5px;
