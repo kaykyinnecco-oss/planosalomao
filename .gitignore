@@ -1,0 +1,15 @@
+/previas/
+.env
+.env.*
+.vercel/
+*.pem
+*.key
+*.p12
+*.pfx
+node_modules/
+.cache/
+__pycache__/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
