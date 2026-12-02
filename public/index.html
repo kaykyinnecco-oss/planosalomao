@@ -30,11 +30,9 @@
         <div class="price-context"><del>De R$ 94,99</del><span class="discount">63% DE DESCONTO</span></div>
         <p class="price"><span>por</span> <strong>R$ 34,99</strong></p>
       </div>
-      <!-- Prévia estática. Na integração, inserir aqui o HTML do Gerador de Upsell
-           apenas no fluxo validado. Parâmetros da URL não comprovam pagamento. -->
-      <button type="button" class="accept" data-choice="accept">Sim, quero o Plano Salomão</button>
+      <a class="accept" href="https://pay.cakto.com.br/bc84fyn_1401757">Sim, quero o Plano Salomão</a>
       <button type="button" class="decline" data-choice="decline">Não, obrigado. Quero continuar sem o Plano.</button>
-      <noscript>Ative o JavaScript para testar as escolhas da demonstração.</noscript>
+      <noscript>Ative o JavaScript para ver a opção de continuar sem o Plano.</noscript>
     </section>
 
     <section class="materials" aria-labelledby="materials-heading">
@@ -65,7 +63,7 @@
     </section>
     <section class="closing" aria-label="Adicionar o Plano Salomão">
       <p>Os 80 segredos mostram o que fazer. O Plano Salomão é o passo a passo de 30 dias para aplicar.</p>
-      <button type="button" class="accept" data-choice="accept">Sim, quero o Plano Salomão</button>
+      <a class="accept" href="https://pay.cakto.com.br/bc84fyn_1401757">Sim, quero o Plano Salomão</a>
     </section>
   </main>
 
@@ -96,8 +94,8 @@
   </dialog>
 
   <dialog id="choice-result" aria-labelledby="result-title" aria-describedby="result-detail">
-    <h2 id="result-title"></h2>
-    <p id="result-detail"></p>
+    <h2 id="result-title">Continuar sem o Plano</h2>
+    <p id="result-detail">Aqui termina a simulação. No fluxo final, esta escolha levará ao acesso ao material da compra original. O endereço de acesso ainda será configurado.</p>
     <form method="dialog"><button class="accept">Voltar à prévia</button></form>
   </dialog>
 </body>
