@@ -22,6 +22,17 @@ main, footer { width: min(62rem, calc(100% - 2rem)); margin-inline: auto; }
 .mode { display: block; font-size: .75rem; }
 main { display: grid; grid-template-areas: "intro" "decision" "materials"; gap: 1.15rem; padding: 1.2rem 0 .65rem; max-width: 37rem; }
 .intro { grid-area: intro; }
+.access-note {
+  margin-bottom: .75rem;
+  padding: .55rem .85rem;
+  border: 1px solid #d9dddb;
+  border-radius: 11px;
+  background: var(--paper);
+  box-shadow: 0 2px 7px #172c210d;
+  font-size: .875rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
 .offer-strip {
   width: fit-content; padding: .27rem .7rem; border-radius: 5px;
   background: #ad402a;
@@ -165,6 +176,14 @@ dialog h2 { line-height: 1.15; letter-spacing: -.035em; }
   .kit-book, .kit-sheet { animation: flutuar 3.8s ease-in-out infinite alternate; }
   .kit-sheet { animation-delay: -1.3s; }
   @keyframes flutuar { from { translate: 0 2px; } to { translate: 0 -2px; } }
+}
+
+@media (max-width: 27rem) and (max-height: 44rem) {
+  main { padding-top: .45rem; row-gap: .65rem; }
+  .access-note { margin-bottom: .4rem; padding-block: .4rem; }
+  h1 { margin-block: .4rem; }
+  .mobile-kit { margin-block: .85rem; }
+  .cost { margin-bottom: .45rem; }
 }
 
 .price-context { display: flex; align-items: baseline; gap: .75rem; margin-bottom: .25rem; }
