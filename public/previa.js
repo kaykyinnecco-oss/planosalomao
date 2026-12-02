@@ -2,7 +2,7 @@
 const results = {
   accept: {
     title: "Aceite simulado",
-    detail: "O total apresentado está pendente de confirmação na Cakto. Na oferta ativa, o acesso ao Plano depende da aprovação do pagamento adicional."
+    detail: "Esta demonstração não gera cobrança. Na oferta ativa, o Plano custa R$ 34,99 e o acesso depende da aprovação do pagamento adicional."
   },
   decline: {
     title: "Continuar sem o Plano",
