@@ -161,3 +161,14 @@ dialog h2 { line-height: 1.15; letter-spacing: -.035em; }
   .kit-sheet { animation-delay: -1.3s; }
   @keyframes flutuar { from { translate: 0 2px; } to { translate: 0 -2px; } }
 }
+
+.materials { border: 2px solid var(--accent); }
+.preview-note { color: var(--muted); font-size: .76rem; margin-bottom: .3rem; }
+.price-context, .guarantee { display: flex; align-items: center; gap: .55rem; }
+.price-context del { color: #983c32; font-size: .94rem; }
+.discount { color: var(--green); background: #e6f1e9; border-radius: 4px; padding: .12rem .4rem; font-size: .7rem; font-weight: 750; }
+.guarantee { justify-content: center; margin-top: .55rem; color: var(--green); font-size: .81rem; }
+.closing { grid-column: 1 / -1; margin: .7rem auto; max-width: 36rem; text-align: center; padding: 1.2rem .5rem; }
+.closing p { margin-bottom: .9rem; font-weight: 600; text-wrap: balance; }
+.closing .accept { max-width: 25rem; }
+@media (max-width: 51.99rem) { .price-context { justify-content: center; } }

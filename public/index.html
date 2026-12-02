@@ -13,7 +13,7 @@
 <body>
   <main>
     <header class="intro">
-      <p class="offer-strip">Oferta imperdível após a compra</p>
+      <p class="offer-strip">Oferta exclusiva para quem acabou de comprar</p>
       <h1>Plano Salomão<span>30 dias para organizar o dinheiro</span></h1>
       <div class="mobile-kit" aria-label="Amostra dos materiais digitais" role="img">
         <img class="kit-sheet" src="midia/lancamentos-mini.webp" width="700" height="374" alt="">
@@ -27,12 +27,15 @@
 
     <section class="decision" aria-label="Oferta adicional do Plano Salomão">
       <div class="cost">
-        <p class="price"><strong>R$ 34,99</strong></p>
+        <p class="preview-note">Prévia sem cobrança</p>
+        <div class="price-context"><del>De R$ 94,99</del><span class="discount">63% DE DESCONTO</span></div>
+        <p class="price"><span>por</span> <strong>R$ 34,99</strong></p>
         <p class="price-detail">Inclui o caderno A4 imprimível e a planilha editável em Excel.</p>
       </div>
       <!-- Prévia estática. Na integração, inserir aqui o HTML do Gerador de Upsell
            apenas no fluxo validado. Parâmetros da URL não comprovam pagamento. -->
-      <button type="button" class="accept" data-choice="accept">Quero aproveitar essa oferta</button>
+      <button type="button" class="accept" data-choice="accept">Sim, quero o Plano Salomão</button>
+      <p class="guarantee"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="m8 12 3 3 5-6"/></svg>Garantia de 7 dias</p>
       <button type="button" class="decline" data-choice="decline">Não, obrigado. Quero continuar sem o Plano.</button>
       <p class="first-day">Comece pelo Dia 1: anote o que entra e liste as contas do mês.</p>
       <noscript>Ative o JavaScript para testar as escolhas da demonstração.</noscript>
@@ -60,6 +63,10 @@
           <button class="sample" type="button" data-sample="excel" aria-haspopup="dialog"><img src="midia/painel-mini.webp" width="420" height="221" alt=""><span>O painel da planilha&nbsp;<svg class="click-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8 4 13 2.3-5.3 5.6 4 1.8-2.5-5.6-4L21 11z"/><path d="m4 3 2 2M2 8h2m5-6v2m5-1-1.5 2"/></svg></span></button>
         </div>
       </section>
+    </section>
+    <section class="closing" aria-label="Adicionar o Plano Salomão">
+      <p>Os 80 segredos mostram o que fazer. O Plano Salomão é o passo a passo de 30 dias para aplicar.</p>
+      <button type="button" class="accept" data-choice="accept">Sim, quero o Plano Salomão</button>
     </section>
   </main>
 
