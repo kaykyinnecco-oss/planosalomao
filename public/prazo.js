@@ -1,28 +1,41 @@
-// Só renderizar data-inicio e data-fim (ISO com fuso) em .deadline quando
-// o servidor validar a compra e aplicar esse mesmo prazo no pagamento.
 const aviso = document.querySelector(".deadline");
-const duracaoEmMinutos = 10;
+const duracao = 10 * 60_000;
+const chave = "plano-salomao:bc84fyn:prazo";
 
-function preservarPrazo(abertura, encerramento) {
-  const chave = "plano-salomao:bc84fyn:" + abertura;
-  try {
-    const salvo = Number(localStorage.getItem(chave));
-    if (salvo === encerramento) return salvo;
-    localStorage.setItem(chave, String(encerramento));
-  } catch {
-    // Navegação com armazenamento bloqueado usa o vencimento validado.
+function obterLimite({ inicio, fim }) {
+  // Uma janela emitida pelo servidor tem precedência sobre o prazo local.
+  if (inicio !== undefined || fim !== undefined) {
+    const comFuso = /T.+(?:Z|[+-]\d{2}:\d{2})$/;
+    if (!comFuso.test(inicio) || !comFuso.test(fim)) return null;
+    const abertura = Date.parse(inicio);
+    const encerramento = Date.parse(fim);
+    return encerramento - abertura === duracao && abertura <= Date.now() ? encerramento : null;
   }
-  return encerramento;
+
+  // Antes da integração, o prazo vale só para o aceite nesta página.
+  for (const nome of ["localStorage", "sessionStorage"]) {
+    try {
+      const armazenamento = window[nome];
+      const salvo = armazenamento.getItem(chave);
+      if (salvo !== null) {
+        const limite = Number(salvo);
+        return Number.isSafeInteger(limite) && limite <= Date.now() + duracao ? limite : null;
+      }
+      const limite = Date.now() + duracao;
+      armazenamento.setItem(chave, String(limite));
+      return limite;
+    } catch {
+      // Se o navegador bloquear ambos, omitir a contagem para não reiniciá-la.
+    }
+  }
+  return null;
 }
 
-function mostrarPrazo({ inicio, fim }) {
-  const comFuso = /T.+(?:Z|[+-]\d{2}:\d{2})$/;
-  if (!comFuso.test(inicio) || !comFuso.test(fim)) return;
-  const abertura = Date.parse(inicio);
-  const encerramento = Date.parse(fim);
-  if (encerramento - abertura !== duracaoEmMinutos * 60_000 || abertura > Date.now()) return;
-
-  const limite = preservarPrazo(abertura, encerramento);
+function mostrarPrazo(limite) {
+  if (limite === null) {
+    aviso.hidden = true;
+    return;
+  }
   const tempo = aviso.querySelector("time");
   let proximaAtualizacao;
 
@@ -33,7 +46,6 @@ function mostrarPrazo({ inicio, fim }) {
     if (segundos <= 0) {
       document.querySelector(".exclusive").hidden = true;
       document.querySelector(".cost").hidden = true;
-      document.querySelector("cakto-upsell-accept").hidden = true;
       document.querySelector(".expired").hidden = false;
       window.removeEventListener("pageshow", atualizar);
       document.removeEventListener("visibilitychange", atualizar);
@@ -42,7 +54,6 @@ function mostrarPrazo({ inicio, fim }) {
     const minutos = Math.floor(segundos / 60);
     tempo.textContent = [minutos, segundos % 60].map(n => String(n).padStart(2, "0")).join(":");
     tempo.dateTime = "PT" + segundos + "S";
-    aviso.hidden = false;
     proximaAtualizacao = setTimeout(atualizar, restante % 1000 || 1000);
   }
 
@@ -51,4 +62,4 @@ function mostrarPrazo({ inicio, fim }) {
   atualizar();
 }
 
-mostrarPrazo(aviso.dataset);
+mostrarPrazo(obterLimite(aviso.dataset));

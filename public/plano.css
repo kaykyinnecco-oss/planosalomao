@@ -69,6 +69,7 @@ h1 {
   text-wrap: balance;
 }
 h1 em { font-style: normal; color: var(--gold); }
+.exclusive[hidden] + h1 { margin-top: var(--space); }
 .deadline {
   display: grid;
   justify-items: center;
@@ -78,6 +79,7 @@ h1 em { font-style: normal; color: var(--gold); }
   font-weight: 600;
   letter-spacing: 0;
 }
+.deadline:has(time:empty) { visibility: hidden; }
 .clock {
   display: flex;
   align-items: center;
@@ -86,6 +88,7 @@ h1 em { font-style: normal; color: var(--gold); }
   font-variant-numeric: tabular-nums;
   font-weight: 800;
   line-height: 1.1;
+  min-height: 1.1em;
 }
 
 /* A tela e o detalhe ampliado usam capturas originais da planilha. */
@@ -203,29 +206,16 @@ h1 em { font-style: normal; color: var(--gold); }
   text-wrap: balance;
 }
 .bonus {
-  display: grid;
-  justify-items: center;
-  gap: 2px;
-  width: min(100%, 26rem);
-  margin: var(--space) auto 0;
-  padding: 9px 10px 10px;
-  color: #12392d;
-  border: 1px solid #e1bd79;
-  border-radius: 12px;
-  background: linear-gradient(110deg, #f1d9a8, #fff3d6 48%, #f4dfb5);
-  box-shadow: inset 0 1px #fff9, 0 4px 12px #00150e29;
-  font-size: clamp(.8rem, 3.25vw, .9rem);
-  line-height: 1.25;
-}
-.bonus-label {
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-size: clamp(.68rem, 2.8vw, .75rem);
+  justify-content: center;
+  gap: 7px;
+  margin-top: var(--space);
+  color: #ffda85;
+  font-size: clamp(.8rem, 3.5vw, .95rem);
   font-weight: 800;
-  letter-spacing: .07em;
+  letter-spacing: .055em;
 }
-.bonus strong { font-size: clamp(1.1rem, 4.8vw, 1.3rem); font-weight: 800; }
 #oferta { width: min(100%, 26rem); margin: calc(var(--space) + 2px) auto 0; }
 .reference, .price { display: flex; justify-content: center; align-items: center; gap: 10px; }
 .reference del { color: var(--muted); font-size: .91rem; }
@@ -270,6 +260,8 @@ cakto-upsell-accept::part(button) {
   transition: background-color .18s ease;
 }
 cakto-upsell-accept::part(button):enabled:active { background: #087739; transform: translateY(1px); }
+/* Mantenha aberto o formulário da Cakto se o pagamento já tiver começado. */
+.expired:not([hidden]) + cakto-upsell-buttons cakto-upsell-accept::part(button) { display: none; }
 cakto-upsell-reject { margin-top: 6px; }
 cakto-upsell-reject::part(button) {
   min-height: 44px;
@@ -303,7 +295,7 @@ footer { max-width: 26rem; border-top: 1px solid #e7cd9338; margin-top: 5px; }
   .access svg { width: 17px; }
   .exclusive { padding-block: 6px; }
   .kit { width: min(96%, 44svh); }
-  .bonus { gap: 1px; padding-block: 6px; }
+  .deadline { margin-top: 2px; gap: 1px; }
   .cost { margin-bottom: 9px; }
 }
 @media (prefers-reduced-motion: no-preference) {
