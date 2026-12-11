@@ -19,16 +19,17 @@
           <rect x="2" y="4" width="20" height="16" rx="2"/>
           <path d="m3 6 8 6a1.7 1.7 0 0 0 2 0l8-6"/>
         </svg>
-        <span>Após a confirmação da compra, confira seu <span class="email">e-mail</span> e WhatsApp para acessar os 80 Segredos. <strong>Esta é uma oferta extra e opcional.</strong></span>
+        <span>Após a confirmação da compra, confira seu <span class="email">e-mail</span> e WhatsApp para acessar os 80 Segredos.</span>
       </p>
-      <p class="exclusive">OFERTA EXCLUSIVA PARA QUEM ADQUIRIU OS 80 SEGREDOS</p>
-      <h1>Coloque a sabedoria de Salomão <em>em prática.</em></h1>
+      <div class="exclusive">
+        <p>OFERTA EXCLUSIVA PARA QUEM ADQUIRIU OS 80 SEGREDOS</p>
+        <div class="deadline" hidden>
+          <span>Esta condição especial termina em:</span>
+          <time role="timer"></time>
+        </div>
+      </div>
+      <h1>Organize seu dinheiro com a <em>sabedoria de Salomão.</em></h1>
     </header>
-
-    <div class="deadline" hidden>
-      <span>Seu desconto exclusivo expira em:</span>
-      <time role="timer"></time>
-    </div>
 
     <div class="kit" role="img" aria-label="Notebook com a planilha financeira do Plano Salomão, caderno de 30 dias e fichas de organização das contas">
       <img class="page calendar" src="midia/calendario-contas.webp" width="477" height="674" alt="">
@@ -43,9 +44,19 @@
         <div class="keyboard"></div>
         <div class="base"></div>
       </div>
+      <div class="spreadsheet-detail">
+        <img src="midia/painel-renda.webp" width="720" height="310" alt="">
+      </div>
     </div>
 
-    <p class="benefit">Transforme os 80 ensinamentos em ações diárias com uma planilha financeira editável e um plano prático de 30 dias.</p>
+    <p class="benefit">Controle seus gastos, organize suas contas e planeje seu futuro com uma <strong>planilha financeira editável</strong> e fácil de usar.</p>
+    <p class="bonus">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="4" rx="1"/>
+        <path d="M5 12v9h14v-9M12 8v13M12 8C11 2 8 2 7 3c-2 2-1 5 5 5Zm0 0c1-6 4-6 5-5 2 2 1 5-5 5Z"/>
+      </svg>
+      <span><strong>BÔNUS INCLUSO:</strong> Plano Salomão — 30 dias para organizar seu dinheiro.</span>
+    </p>
 
     <section id="oferta" aria-label="Oferta adicional do Plano Salomão">
       <div class="cost">
@@ -63,7 +74,7 @@
           app-base-url="https://app.cakto.com.br"
           offer-type="upsell"
           upsell-reject-url="members_area"
-        >SIM, QUERO O PLANO SALOMÃO</cakto-upsell-accept>
+        >SIM, QUERO MINHA PLANILHA + BÔNUS</cakto-upsell-accept>
         <p class="terms">Pagamento único • Acesso digital • 7 dias de garantia</p>
         <cakto-upsell-reject upsell-reject-url="members_area">
           Não, obrigado. Quero continuar.
