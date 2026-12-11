@@ -24,8 +24,14 @@
       <div class="exclusive">
         <p>OFERTA EXCLUSIVA PARA QUEM ADQUIRIU OS 80 SEGREDOS</p>
         <div class="deadline" hidden>
-          <span>Esta condição especial termina em:</span>
-          <time role="timer"></time>
+          <span>Condição especial disponível por:</span>
+          <span class="clock">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="14" r="8"/>
+              <path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-3"/>
+            </svg>
+            <time role="timer" aria-label="Tempo restante"></time>
+          </span>
         </div>
       </div>
       <h1>Organize seu dinheiro com a <em>sabedoria de Salomão.</em></h1>
@@ -51,11 +57,15 @@
 
     <p class="benefit">Controle seus gastos, organize suas contas e planeje seu futuro com uma <strong>planilha financeira editável</strong> e fácil de usar.</p>
     <p class="bonus">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3" y="8" width="18" height="4" rx="1"/>
-        <path d="M5 12v9h14v-9M12 8v13M12 8C11 2 8 2 7 3c-2 2-1 5 5 5Zm0 0c1-6 4-6 5-5 2 2 1 5-5 5Z"/>
-      </svg>
-      <span><strong>BÔNUS INCLUSO:</strong> Plano Salomão — 30 dias para organizar seu dinheiro.</span>
+      <span class="bonus-label">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="8" width="18" height="4" rx="1"/>
+          <path d="M5 12v9h14v-9M12 8v13M12 8C11 2 8 2 7 3c-2 2-1 5 5 5Zm0 0c1-6 4-6 5-5 2 2 1 5-5 5Z"/>
+        </svg>
+        BÔNUS EXCLUSIVO INCLUSO
+      </span>
+      <strong>Plano Salomão</strong>
+      <span>30 dias para organizar seu dinheiro</span>
     </p>
 
     <section id="oferta" aria-label="Oferta adicional do Plano Salomão">
@@ -75,7 +85,6 @@
           offer-type="upsell"
           upsell-reject-url="members_area"
         >SIM, QUERO MINHA PLANILHA + BÔNUS</cakto-upsell-accept>
-        <p class="terms">Pagamento único • Acesso digital • 7 dias de garantia</p>
         <cakto-upsell-reject upsell-reject-url="members_area">
           Não, obrigado. Quero continuar.
         </cakto-upsell-reject>

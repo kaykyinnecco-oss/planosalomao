@@ -10,7 +10,7 @@
   --gold: #edd49f;
   --muted: #dce8df;
   --green: #07853e;
-  --space: clamp(9px, 1.45svh, 16px);
+  --space: clamp(10px, 1.6svh, 16px);
   font: 500 100%/1.45 "Plus Jakarta Sans", sans-serif;
   color: var(--cream);
   background: #0c211a;
@@ -47,7 +47,7 @@ main, footer { width: min(100%, 35rem); margin-inline: auto; }
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  margin: var(--space) auto;
+  margin: clamp(7px, 1.3svh, 14px) auto calc(var(--space) + 2px);
   padding: 8px 14px;
   border-radius: 10px;
   background: #bf391e;
@@ -70,23 +70,30 @@ h1 {
 }
 h1 em { font-style: normal; color: var(--gold); }
 .deadline {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
   margin-top: 4px;
   font-size: .8rem;
   font-weight: 600;
   letter-spacing: 0;
 }
-.deadline time { font-size: 1.65rem; font-variant-numeric: tabular-nums; font-weight: 800; white-space: nowrap; }
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(1.65rem, 7.5vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  line-height: 1.1;
+}
 
 /* A tela e o detalhe ampliado usam capturas originais da planilha. */
 .kit {
   position: relative;
   width: min(100%, 53svh, 30rem);
   aspect-ratio: 1.9;
-  margin: var(--space) auto;
+  margin: var(--space) auto calc(var(--space) + 2px);
   isolation: isolate;
 }
 .kit img { display: block; width: 100%; height: auto; }
@@ -196,24 +203,30 @@ h1 em { font-style: normal; color: var(--gold); }
   text-wrap: balance;
 }
 .bonus {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: min(100%, 26rem);
+  margin: var(--space) auto 0;
+  padding: 9px 10px 10px;
+  color: #12392d;
+  border: 1px solid #e1bd79;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #f1d9a8, #fff3d6 48%, #f4dfb5);
+  box-shadow: inset 0 1px #fff9, 0 4px 12px #00150e29;
+  font-size: clamp(.8rem, 3.25vw, .9rem);
+  line-height: 1.25;
+}
+.bonus-label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: fit-content;
-  max-width: 26rem;
-  margin: 9px auto 0;
-  padding: 6px 10px;
-  color: var(--cream);
-  border: 1px solid #edd49f52;
-  border-radius: 8px;
-  background: #edd49f0b;
-  font-size: clamp(.8rem, 3.25vw, .9rem);
-  line-height: 1.35;
-  text-align: left;
+  gap: 6px;
+  font-size: clamp(.68rem, 2.8vw, .75rem);
+  font-weight: 800;
+  letter-spacing: .07em;
 }
-.bonus svg { flex: none; }
-.bonus strong, .bonus svg { color: var(--gold); }
-#oferta { width: min(100%, 26rem); margin: var(--space) auto 0; }
+.bonus strong { font-size: clamp(1.1rem, 4.8vw, 1.3rem); font-weight: 800; }
+#oferta { width: min(100%, 26rem); margin: calc(var(--space) + 2px) auto 0; }
 .reference, .price { display: flex; justify-content: center; align-items: center; gap: 10px; }
 .reference del { color: var(--muted); font-size: .91rem; }
 .reference span {
@@ -233,9 +246,9 @@ h1 em { font-style: normal; color: var(--gold); }
   letter-spacing: -.05em;
 }
 .single { font-size: .84rem; color: var(--muted); }
-.cost { margin-bottom: 12px; }
+.cost { margin-bottom: var(--space); }
 cakto-upsell-buttons, cakto-upsell-accept, cakto-upsell-reject { display: block; width: 100%; }
-cakto-upsell-buttons:not(:defined) { visibility: hidden; min-height: 128px; }
+cakto-upsell-buttons:not(:defined) { visibility: hidden; min-height: 104px; }
 cakto-upsell-accept::part(button), cakto-upsell-reject::part(button) {
   box-sizing: border-box;
   display: block;
@@ -257,7 +270,7 @@ cakto-upsell-accept::part(button) {
   transition: background-color .18s ease;
 }
 cakto-upsell-accept::part(button):enabled:active { background: #087739; transform: translateY(1px); }
-.terms { margin: 11px auto 2px; color: var(--muted); font-size: clamp(.73rem, 3.1vw, .85rem); }
+cakto-upsell-reject { margin-top: 6px; }
 cakto-upsell-reject::part(button) {
   min-height: 44px;
   border: none;
@@ -290,10 +303,8 @@ footer { max-width: 26rem; border-top: 1px solid #e7cd9338; margin-top: 5px; }
   .access svg { width: 17px; }
   .exclusive { padding-block: 6px; }
   .kit { width: min(96%, 44svh); }
-  .bonus { margin-top: 6px; padding-block: 4px; }
+  .bonus { gap: 1px; padding-block: 6px; }
   .cost { margin-bottom: 9px; }
-  .terms { display: none; }
-  cakto-upsell-reject::part(button) { margin-top: 4px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .exclusive { animation: radiance 3.8s ease-in-out infinite; }
